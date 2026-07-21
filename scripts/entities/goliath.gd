@@ -50,7 +50,7 @@ func _process(delta: float) -> void:
 func _tint(base: Color) -> Color:
 	# Blend a colour toward red for a moment after a hit.
 	if _flash > 0.0:
-		var amount := clamp(_flash / FLASH_TIME, 0.0, 1.0) * 0.7
+		var amount: float = clampf(_flash / FLASH_TIME, 0.0, 1.0) * 0.7
 		return base.lerp(Color(1, 0.35, 0.35), amount)
 	return base
 
