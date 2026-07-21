@@ -1,9 +1,10 @@
 extends Control
 
 # The first screen the player sees when the app opens. It shows the
-# game title and the main buttons. For now the Play button prints a
-# message; it will lead to the story selection screen once that screen
-# is built.
+# game title and the main buttons. The Play button opens the story
+# selection screen; the Quit button closes the game.
+
+const STORY_SELECT_SCENE := "res://scenes/story_select.tscn"
 
 @onready var play_button: Button = $CenterContainer/VBox/PlayButton
 @onready var quit_button: Button = $CenterContainer/VBox/QuitButton
@@ -15,9 +16,8 @@ func _ready() -> void:
 
 
 func _on_play_pressed() -> void:
-	# The story selection screen is the next thing to build. Until it
-	# exists this simply notes that the button works.
-	print("Play pressed - story selection screen coming soon")
+	# Open the story selection screen so the player can pick a story.
+	get_tree().change_scene_to_file(STORY_SELECT_SCENE)
 
 
 func _on_quit_pressed() -> void:
