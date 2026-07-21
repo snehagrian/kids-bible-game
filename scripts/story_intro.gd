@@ -7,6 +7,7 @@ extends Control
 # returns to the story selection screen.
 
 const STORY_SELECT_SCENE := "res://scenes/story_select.tscn"
+const FIRST_LEVEL_SCENE := "res://scenes/levels/david_1.tscn"
 
 @onready var title_label: Label = $CenterContainer/VBox/Title
 @onready var intro_label: Label = $CenterContainer/VBox/Intro
@@ -36,9 +37,8 @@ func _show_story() -> void:
 
 
 func _on_start_pressed() -> void:
-	# The first level is the next thing to build. For now this confirms
-	# the intro leads into the game.
-	print("Starting level ", GameState.current_level, " of ", GameState.current_story)
+	# Begin the first level of the story.
+	get_tree().change_scene_to_file(FIRST_LEVEL_SCENE)
 
 
 func _on_back_pressed() -> void:

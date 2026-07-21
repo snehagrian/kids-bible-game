@@ -52,9 +52,10 @@ Kids-Bible-Game/
 ## Roadmap
 
 - [x] Project setup and main menu
-- [ ] Story selection screen
-- [ ] David and Goliath: sling and stone throwing
-- [ ] Level flow with a verse shown on each level
+- [x] Story selection screen
+- [x] Story intro screen with the Bible verse
+- [x] David and Goliath: sling and stone throwing (first level)
+- [ ] More David and Goliath levels
 - [ ] Noah's Ark story
 - [ ] Sound and music
 - [ ] Web build for an online demo
