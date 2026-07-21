@@ -1,15 +1,33 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/david_1.gd" id="1_level"]
+[ext_resource type="Script" path="res://scripts/entities/david.gd" id="2_david"]
+[ext_resource type="Script" path="res://scripts/entities/goliath.gd" id="3_goliath"]
 
 [sub_resource type="CircleShape2D" id="StoneShape"]
-radius = 20.0
+radius = 18.0
 
 [sub_resource type="RectangleShape2D" id="GoliathShape"]
-size = Vector2(80, 200)
+size = Vector2(120, 170)
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
-size = Vector2(1280, 70)
+size = Vector2(1280, 120)
+
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.98, 0.96, 0.9, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.45, 0.32, 0.18, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 34.0
+content_margin_top = 26.0
+content_margin_right = 34.0
+content_margin_bottom = 26.0
 
 [node name="Level" type="Node2D"]
 script = ExtResource("1_level")
@@ -17,28 +35,57 @@ script = ExtResource("1_level")
 [node name="BackgroundLayer" type="CanvasLayer" parent="."]
 layer = -1
 
-[node name="Background" type="ColorRect" parent="BackgroundLayer"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-color = Color(0.53, 0.81, 0.92, 1)
+[node name="Sky" type="Polygon2D" parent="BackgroundLayer"]
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
+vertex_colors = PackedColorArray(0.36, 0.66, 0.95, 1, 0.36, 0.66, 0.95, 1, 0.82, 0.92, 0.99, 1, 0.82, 0.92, 0.99, 1)
+
+[node name="Hill1" type="Polygon2D" parent="BackgroundLayer"]
+color = Color(0.55, 0.78, 0.45, 1)
+polygon = PackedVector2Array(-60, 640, 90, 520, 260, 490, 430, 540, 560, 640)
+
+[node name="Hill2" type="Polygon2D" parent="BackgroundLayer"]
+color = Color(0.48, 0.72, 0.4, 1)
+polygon = PackedVector2Array(680, 640, 860, 510, 1080, 500, 1240, 560, 1340, 640)
+
+[node name="Cloud1" type="Polygon2D" parent="BackgroundLayer"]
+color = Color(1, 1, 1, 0.9)
+polygon = PackedVector2Array(180, 120, 210, 100, 250, 100, 285, 118, 265, 140, 200, 140)
+
+[node name="Cloud2" type="Polygon2D" parent="BackgroundLayer"]
+color = Color(1, 1, 1, 0.85)
+polygon = PackedVector2Array(880, 170, 915, 148, 965, 148, 1000, 170, 970, 192, 905, 192)
 
 [node name="Ground" type="StaticBody2D" parent="."]
-position = Vector2(640, 685)
+position = Vector2(640, 680)
 
 [node name="GroundShape" type="CollisionShape2D" parent="Ground"]
 shape = SubResource("GroundShape")
 
 [node name="GroundVisual" type="Polygon2D" parent="Ground"]
-color = Color(0.36, 0.65, 0.3, 1)
-polygon = PackedVector2Array(-640, -35, 640, -35, 640, 35, -640, 35)
+color = Color(0.55, 0.42, 0.26, 1)
+polygon = PackedVector2Array(-640, -60, 640, -60, 640, 60, -640, 60)
+
+[node name="GrassTop" type="Polygon2D" parent="Ground"]
+color = Color(0.42, 0.68, 0.36, 1)
+polygon = PackedVector2Array(-640, -60, 640, -60, 640, -44, -640, -44)
+
+[node name="David" type="Node2D" parent="."]
+position = Vector2(200, 620)
+script = ExtResource("2_david")
+
+[node name="Goliath" type="Area2D" parent="."]
+position = Vector2(1040, 620)
+script = ExtResource("3_goliath")
+
+[node name="GoliathShape" type="CollisionShape2D" parent="Goliath"]
+position = Vector2(0, -150)
+shape = SubResource("GoliathShape")
 
 [node name="SlingPoint" type="Marker2D" parent="."]
-position = Vector2(260, 520)
+position = Vector2(302, 478)
 
 [node name="Stone" type="RigidBody2D" parent="."]
-position = Vector2(260, 520)
+position = Vector2(302, 478)
 freeze = true
 freeze_mode = 1
 
@@ -46,90 +93,129 @@ freeze_mode = 1
 shape = SubResource("StoneShape")
 
 [node name="StoneVisual" type="Polygon2D" parent="Stone"]
-color = Color(0.4, 0.4, 0.42, 1)
-polygon = PackedVector2Array(20, 0, 14.14, 14.14, 0, 20, -14.14, 14.14, -20, 0, -14.14, -14.14, 0, -20, 14.14, -14.14)
+color = Color(0.45, 0.45, 0.48, 1)
+polygon = PackedVector2Array(18, 0, 13, 13, 0, 18, -13, 13, -18, 0, -13, -13, 0, -18, 13, -13)
 
-[node name="Goliath" type="Area2D" parent="."]
-position = Vector2(1050, 550)
-
-[node name="GoliathShape" type="CollisionShape2D" parent="Goliath"]
-shape = SubResource("GoliathShape")
-
-[node name="GoliathVisual" type="Polygon2D" parent="Goliath"]
-color = Color(0.5, 0.3, 0.3, 1)
-polygon = PackedVector2Array(-40, -100, 40, -100, 40, 100, -40, 100)
+[node name="StoneHi" type="Polygon2D" parent="Stone"]
+color = Color(0.62, 0.62, 0.66, 1)
+polygon = PackedVector2Array(-2, -10, 8, -6, 4, 2, -6, -2)
 
 [node name="UI" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="TopBarBG" type="ColorRect" parent="UI"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 56.0
+mouse_filter = 2
+color = Color(0.12, 0.1, 0.18, 0.55)
 
 [node name="BackButton" type="Button" parent="UI"]
-offset_left = 24.0
-offset_top = 24.0
-offset_right = 124.0
-offset_bottom = 68.0
+offset_left = 16.0
+offset_top = 10.0
+offset_right = 104.0
+offset_bottom = 46.0
 text = "Back"
 
-[node name="TryAgainButton" type="Button" parent="UI"]
-offset_left = 1116.0
-offset_top = 24.0
-offset_right = 1256.0
-offset_bottom = 68.0
-text = "Try Again"
+[node name="LevelLabel" type="Label" parent="UI"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 120.0
+offset_top = 14.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Level 1   ·   David and Goliath"
+
+[node name="StonesLabel" type="Label" parent="UI"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 14.0
+offset_right = -24.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Stones left: 5"
+horizontal_alignment = 2
 
 [node name="Instruction" type="Label" parent="UI"]
-offset_left = 140.0
-offset_top = 28.0
-offset_right = 1100.0
-offset_bottom = 68.0
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 66.0
+offset_bottom = 98.0
 mouse_filter = 2
-text = "Drag the stone back and let go to launch it at Goliath!"
+theme_override_colors/font_color = Color(0.1, 0.1, 0.2, 1)
+text = "Drag the stone back, aim with the white dots, and let go to hit Goliath!"
 horizontal_alignment = 1
 
-[node name="Verse" type="Label" parent="UI"]
-offset_left = 40.0
-offset_top = 655.0
-offset_right = 1240.0
-offset_bottom = 705.0
+[node name="VerseBarBG" type="ColorRect" parent="UI"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -60.0
 mouse_filter = 2
+color = Color(0.12, 0.1, 0.18, 0.55)
+
+[node name="VerseLabel" type="Label" parent="UI"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -52.0
+offset_right = -40.0
+offset_bottom = -14.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 text = "Verse"
 horizontal_alignment = 1
 
-[node name="WinPanel" type="Control" parent="UI"]
+[node name="ResultPanel" type="Control" parent="UI"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 
-[node name="Dim" type="ColorRect" parent="UI/WinPanel"]
+[node name="Dim" type="ColorRect" parent="UI/ResultPanel"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-color = Color(0, 0, 0, 0.45)
+color = Color(0, 0, 0, 0.5)
 
-[node name="Center" type="CenterContainer" parent="UI/WinPanel"]
+[node name="Center" type="CenterContainer" parent="UI/ResultPanel"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 
-[node name="Panel" type="PanelContainer" parent="UI/WinPanel/Center"]
+[node name="Panel" type="PanelContainer" parent="UI/ResultPanel/Center"]
 layout_mode = 2
+theme_override_styles/panel = SubResource("PanelStyle")
 
-[node name="VBox" type="VBoxContainer" parent="UI/WinPanel/Center/Panel"]
+[node name="VBox" type="VBoxContainer" parent="UI/ResultPanel/Center/Panel"]
 layout_mode = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 18
 
-[node name="WinTitle" type="Label" parent="UI/WinPanel/Center/Panel/VBox"]
+[node name="ResultTitle" type="Label" parent="UI/ResultPanel/Center/Panel/VBox"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.12, 0.1, 1)
 text = "You did it!"
 horizontal_alignment = 1
 
-[node name="WinText" type="Label" parent="UI/WinPanel/Center/Panel/VBox"]
-custom_minimum_size = Vector2(420, 0)
+[node name="ResultText" type="Label" parent="UI/ResultPanel/Center/Panel/VBox"]
+custom_minimum_size = Vector2(460, 0)
 layout_mode = 2
-text = "The stone hit Goliath. David trusted God, and God helped him win."
+theme_override_colors/font_color = Color(0.2, 0.18, 0.15, 1)
+text = "Result text goes here."
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="MenuButton" type="Button" parent="UI/WinPanel/Center/Panel/VBox"]
-custom_minimum_size = Vector2(220, 60)
+[node name="PlayAgainButton" type="Button" parent="UI/ResultPanel/Center/Panel/VBox"]
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+text = "Play Again"
+
+[node name="MenuButton" type="Button" parent="UI/ResultPanel/Center/Panel/VBox"]
+custom_minimum_size = Vector2(240, 56)
 layout_mode = 2
 text = "Back to Menu"
