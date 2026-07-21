@@ -7,6 +7,7 @@ extends Control
 # "coming soon" note. The Back button returns to the main menu.
 
 const MAIN_MENU_SCENE := "res://scenes/main_menu.tscn"
+const STORY_INTRO_SCENE := "res://scenes/story_intro.tscn"
 
 @onready var story_list: VBoxContainer = $CenterContainer/VBox/StoryList
 @onready var back_button: Button = $BackButton
@@ -32,10 +33,9 @@ func _build_story_buttons() -> void:
 
 
 func _on_story_pressed(story_id: String) -> void:
-	# Remember which story was chosen. The story intro screen is the next
-	# thing to build; until it exists this just confirms the choice.
+	# Remember which story was chosen and open its intro screen.
 	GameState.start_story(story_id)
-	print("Starting story: ", story_id)
+	get_tree().change_scene_to_file(STORY_INTRO_SCENE)
 
 
 func _on_back_pressed() -> void:
