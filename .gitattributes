@@ -1,0 +1,18 @@
+# Keep line endings consistent across Windows, macOS and Linux
+* text=auto eol=lf
+
+# Text based project files
+*.gd     text
+*.tscn   text
+*.tres   text
+*.godot  text
+*.cfg    text
+*.md     text
+
+# Binary asset files
+*.png binary
+*.jpg binary
+*.svg binary
+*.ogg binary
+*.wav binary
+*.ttf binary

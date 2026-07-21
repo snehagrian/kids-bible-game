@@ -1,0 +1,23 @@
+extends Node
+
+# Keeps track of information that has to stay alive while the player
+# moves between screens, such as which story they picked and which
+# level they are on. This node is loaded automatically at startup
+# (see the autoload section in project.godot) so every scene can read
+# and update it. It is deliberately small for now and will grow as
+# more of the game is built.
+
+var current_story: String = ""
+var current_level: int = 1
+
+
+func start_story(story_name: String) -> void:
+	# Called when the player opens a story from the menu. Resets the
+	# level so every story begins at the first level.
+	current_story = story_name
+	current_level = 1
+
+
+func advance_level() -> void:
+	# Moves the player to the next level of the current story.
+	current_level += 1
