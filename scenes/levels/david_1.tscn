@@ -1,0 +1,132 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/david_1.gd" id="1_level"]
+
+[sub_resource type="CircleShape2D" id="StoneShape"]
+radius = 20.0
+
+[sub_resource type="RectangleShape2D" id="GoliathShape"]
+size = Vector2(80, 200)
+
+[sub_resource type="RectangleShape2D" id="GroundShape"]
+size = Vector2(1280, 70)
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Background" type="ColorRect" parent="BackgroundLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.53, 0.81, 0.92, 1)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(640, 685)
+
+[node name="GroundShape" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("GroundShape")
+
+[node name="GroundVisual" type="Polygon2D" parent="Ground"]
+color = Color(0.36, 0.65, 0.3, 1)
+polygon = PackedVector2Array(-640, -35, 640, -35, 640, 35, -640, 35)
+
+[node name="SlingPoint" type="Marker2D" parent="."]
+position = Vector2(260, 520)
+
+[node name="Stone" type="RigidBody2D" parent="."]
+position = Vector2(260, 520)
+freeze = true
+freeze_mode = 1
+
+[node name="StoneShape" type="CollisionShape2D" parent="Stone"]
+shape = SubResource("StoneShape")
+
+[node name="StoneVisual" type="Polygon2D" parent="Stone"]
+color = Color(0.4, 0.4, 0.42, 1)
+polygon = PackedVector2Array(20, 0, 14.14, 14.14, 0, 20, -14.14, 14.14, -20, 0, -14.14, -14.14, 0, -20, 14.14, -14.14)
+
+[node name="Goliath" type="Area2D" parent="."]
+position = Vector2(1050, 550)
+
+[node name="GoliathShape" type="CollisionShape2D" parent="Goliath"]
+shape = SubResource("GoliathShape")
+
+[node name="GoliathVisual" type="Polygon2D" parent="Goliath"]
+color = Color(0.5, 0.3, 0.3, 1)
+polygon = PackedVector2Array(-40, -100, 40, -100, 40, 100, -40, 100)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="BackButton" type="Button" parent="UI"]
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 124.0
+offset_bottom = 68.0
+text = "Back"
+
+[node name="TryAgainButton" type="Button" parent="UI"]
+offset_left = 1116.0
+offset_top = 24.0
+offset_right = 1256.0
+offset_bottom = 68.0
+text = "Try Again"
+
+[node name="Instruction" type="Label" parent="UI"]
+offset_left = 140.0
+offset_top = 28.0
+offset_right = 1100.0
+offset_bottom = 68.0
+text = "Drag the stone back and let go to launch it at Goliath!"
+horizontal_alignment = 1
+
+[node name="Verse" type="Label" parent="UI"]
+offset_left = 40.0
+offset_top = 655.0
+offset_right = 1240.0
+offset_bottom = 705.0
+text = "Verse"
+horizontal_alignment = 1
+
+[node name="WinPanel" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Dim" type="ColorRect" parent="UI/WinPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.45)
+
+[node name="Center" type="CenterContainer" parent="UI/WinPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="UI/WinPanel/Center"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="UI/WinPanel/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="WinTitle" type="Label" parent="UI/WinPanel/Center/Panel/VBox"]
+layout_mode = 2
+text = "You did it!"
+horizontal_alignment = 1
+
+[node name="WinText" type="Label" parent="UI/WinPanel/Center/Panel/VBox"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+text = "The stone hit Goliath. David trusted God, and God helped him win."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="MenuButton" type="Button" parent="UI/WinPanel/Center/Panel/VBox"]
+custom_minimum_size = Vector2(220, 60)
+layout_mode = 2
+text = "Back to Menu"
