@@ -17,16 +17,31 @@ const STORIES := [
 		"id": "david_and_goliath",
 		"title": "David and Goliath",
 		"available": true,
+		"intro": "A giant named Goliath frightened everyone. Young David was not afraid, because he trusted God to help him.",
+		"verse": "\"The battle is the LORD's.\"",
+		"verse_reference": "1 Samuel 17:47",
 	},
 	{
 		"id": "noahs_ark",
 		"title": "Noah's Ark",
 		"available": false,
+		"intro": "",
+		"verse": "",
+		"verse_reference": "",
 	},
 ]
 
 var current_story: String = ""
 var current_level: int = 1
+
+
+func get_story(story_id: String) -> Dictionary:
+	# Finds a story in the list by its id. Returns an empty dictionary if
+	# no story matches, so callers can check with .is_empty().
+	for story in STORIES:
+		if story["id"] == story_id:
+			return story
+	return {}
 
 
 func start_story(story_name: String) -> void:
