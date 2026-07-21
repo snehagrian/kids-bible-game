@@ -21,6 +21,7 @@ layer = -1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+mouse_filter = 2
 color = Color(0.53, 0.81, 0.92, 1)
 
 [node name="Ground" type="StaticBody2D" parent="."]
@@ -79,6 +80,7 @@ offset_left = 140.0
 offset_top = 28.0
 offset_right = 1100.0
 offset_bottom = 68.0
+mouse_filter = 2
 text = "Drag the stone back and let go to launch it at Goliath!"
 horizontal_alignment = 1
 
@@ -87,6 +89,7 @@ offset_left = 40.0
 offset_top = 655.0
 offset_right = 1240.0
 offset_bottom = 705.0
+mouse_filter = 2
 text = "Verse"
 horizontal_alignment = 1
 
