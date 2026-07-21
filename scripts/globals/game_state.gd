@@ -7,6 +7,24 @@ extends Node
 # and update it. It is deliberately small for now and will grow as
 # more of the game is built.
 
+# The list of Bible stories in the game. Every screen that needs to show
+# the stories (like the story selection screen) reads this one list, so
+# there is a single place to add a new story later. "available" is false
+# for stories that are planned but not built yet, so they can be shown as
+# "coming soon" without letting the player open them.
+const STORIES := [
+	{
+		"id": "david_and_goliath",
+		"title": "David and Goliath",
+		"available": true,
+	},
+	{
+		"id": "noahs_ark",
+		"title": "Noah's Ark",
+		"available": false,
+	},
+]
+
 var current_story: String = ""
 var current_level: int = 1
 
