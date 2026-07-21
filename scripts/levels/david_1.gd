@@ -67,17 +67,20 @@ func _reset_stone() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if launched or won:
 		return
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed:
-			# Grab the stone if the tap started close enough to it.
-			if stone.global_position.distance_to(event.position) <= GRAB_RADIUS:
-				dragging = true
-		elif dragging:
-			dragging = false
-			_launch()
+	if event is InputEventMouseButton:
+		var button := event as InputEventMouseButton
+		if button.button_index == MOUSE_BUTTON_LEFT:
+			if button.pressed:
+				# Grab the stone if the tap started close enough to it.
+				if stone.global_position.distance_to(button.position) <= GRAB_RADIUS:
+					dragging = true
+			elif dragging:
+				dragging = false
+				_launch()
 	elif event is InputEventMouseMotion and dragging:
 		# Follow the finger/mouse, but never further than the max pull.
-		var offset := event.position - sling_point.global_position
+		var motion := event as InputEventMouseMotion
+		var offset := motion.position - sling_point.global_position
 		if offset.length() > MAX_DRAG:
 			offset = offset.normalized() * MAX_DRAG
 		stone.global_position = sling_point.global_position + offset
