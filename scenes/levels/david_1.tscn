@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=42 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/david_1.gd" id="1_level"]
 [ext_resource type="Script" path="res://scripts/entities/goliath.gd" id="2_goliath"]
@@ -16,6 +16,18 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/props/banner.png" id="14_banner"]
 [ext_resource type="Texture2D" path="res://assets/sprites/props/stone_tower.png" id="15_tower"]
 [ext_resource type="Texture2D" path="res://assets/sprites/props/boulder.png" id="16_boulder"]
+[ext_resource type="Texture2D" path="res://assets/sprites/blocks/wood_crate.png" id="17_crate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/blocks/wood_beam.png" id="18_beam"]
+[ext_resource type="Texture2D" path="res://assets/sprites/blocks/wood_post.png" id="19_post"]
+[ext_resource type="Texture2D" path="res://assets/sprites/blocks/stone_beam.png" id="20_stonebeam"]
+[ext_resource type="Texture2D" path="res://assets/sprites/blocks/stone_block_b.png" id="21_blockb"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/shield.png" id="22_shield"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/spear.png" id="23_spear"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/rock.png" id="24_rock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/stone_disc.png" id="25_disc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/wrecking_ball.png" id="26_wball"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/wood_cross.png" id="27_cross"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/ground_platform.png" id="28_ground"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1400, 200)
@@ -34,6 +46,18 @@ radius = 17.0
 
 [sub_resource type="RectangleShape2D" id="GoliathShape"]
 size = Vector2(120, 205)
+
+[sub_resource type="RectangleShape2D" id="CrateShape"]
+size = Vector2(96, 84)
+
+[sub_resource type="RectangleShape2D" id="WoodBeamShape"]
+size = Vector2(150, 55)
+
+[sub_resource type="RectangleShape2D" id="WoodPostShape"]
+size = Vector2(36, 150)
+
+[sub_resource type="RectangleShape2D" id="StoneBeamShape"]
+size = Vector2(170, 60)
 
 [sub_resource type="StyleBoxFlat" id="PanelStyle"]
 bg_color = Color(0.98, 0.96, 0.9, 1)
@@ -203,6 +227,129 @@ shape = SubResource("GoliathShape")
 position = Vector2(1000, 505)
 scale = Vector2(0.22, 0.22)
 texture = ExtResource("13_fence")
+
+[node name="Tray_StoneBlock" type="RigidBody2D" parent="." groups=["structure"]]
+position = Vector2(300, 135)
+script = ExtResource("3_block")
+
+[node name="Sprite" type="Sprite2D" parent="Tray_StoneBlock"]
+scale = Vector2(0.145, 0.145)
+texture = ExtResource("10_block")
+
+[node name="Col" type="CollisionShape2D" parent="Tray_StoneBlock"]
+shape = SubResource("StoneBlockShape")
+
+[node name="Tray_StoneBlockB" type="RigidBody2D" parent="." groups=["structure"]]
+position = Vector2(400, 135)
+script = ExtResource("3_block")
+
+[node name="Sprite" type="Sprite2D" parent="Tray_StoneBlockB"]
+scale = Vector2(0.118, 0.118)
+texture = ExtResource("21_blockb")
+
+[node name="Col" type="CollisionShape2D" parent="Tray_StoneBlockB"]
+shape = SubResource("StoneBlockShape")
+
+[node name="Tray_WoodCrate" type="RigidBody2D" parent="." groups=["structure"]]
+position = Vector2(505, 135)
+script = ExtResource("3_block")
+
+[node name="Sprite" type="Sprite2D" parent="Tray_WoodCrate"]
+scale = Vector2(0.127, 0.127)
+texture = ExtResource("17_crate")
+
+[node name="Col" type="CollisionShape2D" parent="Tray_WoodCrate"]
+shape = SubResource("CrateShape")
+
+[node name="Tray_WoodPlank" type="RigidBody2D" parent="." groups=["structure"]]
+position = Vector2(660, 135)
+script = ExtResource("3_block")
+
+[node name="Sprite" type="Sprite2D" parent="Tray_WoodPlank"]
+scale = Vector2(0.157, 0.157)
+texture = ExtResource("11_plank")
+
+[node name="Col" type="CollisionShape2D" parent="Tray_WoodPlank"]
+shape = SubResource("PlankShape")
+
+[node name="Tray_WoodBeam" type="RigidBody2D" parent="." groups=["structure"]]
+position = Vector2(810, 135)
+script = ExtResource("3_block")
+
+[node name="Sprite" type="Sprite2D" parent="Tray_WoodBeam"]
+scale = Vector2(0.153, 0.153)
+texture = ExtResource("18_beam")
+
+[node name="Col" type="CollisionShape2D" parent="Tray_WoodBeam"]
+shape = SubResource("WoodBeamShape")
+
+[node name="Tray_ClayPot" type="RigidBody2D" parent="." groups=["structure"]]
+position = Vector2(920, 135)
+script = ExtResource("3_block")
+
+[node name="Sprite" type="Sprite2D" parent="Tray_ClayPot"]
+scale = Vector2(0.161, 0.161)
+texture = ExtResource("12_pot")
+
+[node name="Col" type="CollisionShape2D" parent="Tray_ClayPot"]
+shape = SubResource("PotShape")
+
+[node name="Tray_WoodPost" type="RigidBody2D" parent="." groups=["structure"]]
+position = Vector2(300, 240)
+script = ExtResource("3_block")
+
+[node name="Sprite" type="Sprite2D" parent="Tray_WoodPost"]
+scale = Vector2(0.131, 0.131)
+texture = ExtResource("19_post")
+
+[node name="Col" type="CollisionShape2D" parent="Tray_WoodPost"]
+shape = SubResource("WoodPostShape")
+
+[node name="Tray_StoneBeam" type="RigidBody2D" parent="." groups=["structure"]]
+position = Vector2(430, 240)
+script = ExtResource("3_block")
+
+[node name="Sprite" type="Sprite2D" parent="Tray_StoneBeam"]
+scale = Vector2(0.158, 0.158)
+texture = ExtResource("20_stonebeam")
+
+[node name="Col" type="CollisionShape2D" parent="Tray_StoneBeam"]
+shape = SubResource("StoneBeamShape")
+
+[node name="Tray_Rock" type="Sprite2D" parent="."]
+position = Vector2(560, 240)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("24_rock")
+
+[node name="Tray_StoneDisc" type="Sprite2D" parent="."]
+position = Vector2(665, 240)
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("25_disc")
+
+[node name="Tray_WreckingBall" type="Sprite2D" parent="."]
+position = Vector2(765, 240)
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("26_wball")
+
+[node name="Tray_WoodCross" type="Sprite2D" parent="."]
+position = Vector2(865, 240)
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("27_cross")
+
+[node name="Tray_Shield" type="Sprite2D" parent="."]
+position = Vector2(970, 240)
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("22_shield")
+
+[node name="Tray_Spear" type="Sprite2D" parent="."]
+position = Vector2(1085, 240)
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("23_spear")
+
+[node name="Tray_GroundPlatform" type="Sprite2D" parent="."]
+position = Vector2(1230, 200)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("28_ground")
 
 [node name="Stone" type="RigidBody2D" parent="."]
 position = Vector2(285, 470)
