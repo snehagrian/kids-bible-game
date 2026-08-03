@@ -1,17 +1,37 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/david_1.gd" id="1_level"]
-[ext_resource type="Script" path="res://scripts/entities/david.gd" id="2_david"]
-[ext_resource type="Script" path="res://scripts/entities/goliath.gd" id="3_goliath"]
-
-[sub_resource type="CircleShape2D" id="StoneShape"]
-radius = 18.0
-
-[sub_resource type="RectangleShape2D" id="GoliathShape"]
-size = Vector2(120, 170)
+[ext_resource type="Script" path="res://scripts/entities/goliath.gd" id="2_goliath"]
+[ext_resource type="Script" path="res://scripts/entities/block.gd" id="3_block"]
+[ext_resource type="Texture2D" path="res://assets/sprites/backgrounds/level1_bg.png" id="4_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/david_aim.png" id="5_david"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/goliath.png" id="6_goliath"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/stone.png" id="7_stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/blocks/stone_block.png" id="8_block"]
+[ext_resource type="Texture2D" path="res://assets/sprites/blocks/wood_plank.png" id="9_plank"]
+[ext_resource type="Texture2D" path="res://assets/sprites/blocks/clay_pot.png" id="10_pot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/blocks/wood_crate.png" id="11_crate"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
-size = Vector2(1280, 120)
+size = Vector2(1400, 200)
+
+[sub_resource type="RectangleShape2D" id="StoneBlockShape"]
+size = Vector2(92, 92)
+
+[sub_resource type="RectangleShape2D" id="PlankShape"]
+size = Vector2(200, 60)
+
+[sub_resource type="RectangleShape2D" id="PotShape"]
+size = Vector2(74, 88)
+
+[sub_resource type="RectangleShape2D" id="CrateShape"]
+size = Vector2(98, 86)
+
+[sub_resource type="CircleShape2D" id="StoneShape"]
+radius = 17.0
+
+[sub_resource type="RectangleShape2D" id="GoliathShape"]
+size = Vector2(120, 205)
 
 [sub_resource type="StyleBoxFlat" id="PanelStyle"]
 bg_color = Color(0.98, 0.96, 0.9, 1)
@@ -35,70 +55,107 @@ script = ExtResource("1_level")
 [node name="BackgroundLayer" type="CanvasLayer" parent="."]
 layer = -1
 
-[node name="Sky" type="Polygon2D" parent="BackgroundLayer"]
-polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
-vertex_colors = PackedColorArray(0.36, 0.66, 0.95, 1, 0.36, 0.66, 0.95, 1, 0.82, 0.92, 0.99, 1, 0.82, 0.92, 0.99, 1)
-
-[node name="Hill1" type="Polygon2D" parent="BackgroundLayer"]
-color = Color(0.55, 0.78, 0.45, 1)
-polygon = PackedVector2Array(-60, 640, 90, 520, 260, 490, 430, 540, 560, 640)
-
-[node name="Hill2" type="Polygon2D" parent="BackgroundLayer"]
-color = Color(0.48, 0.72, 0.4, 1)
-polygon = PackedVector2Array(680, 640, 860, 510, 1080, 500, 1240, 560, 1340, 640)
-
-[node name="Cloud1" type="Polygon2D" parent="BackgroundLayer"]
-color = Color(1, 1, 1, 0.9)
-polygon = PackedVector2Array(180, 120, 210, 100, 250, 100, 285, 118, 265, 140, 200, 140)
-
-[node name="Cloud2" type="Polygon2D" parent="BackgroundLayer"]
-color = Color(1, 1, 1, 0.85)
-polygon = PackedVector2Array(880, 170, 915, 148, 965, 148, 1000, 170, 970, 192, 905, 192)
+[node name="BG" type="TextureRect" parent="BackgroundLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("4_bg")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Ground" type="StaticBody2D" parent="."]
-position = Vector2(640, 680)
+position = Vector2(640, 660)
 
 [node name="GroundShape" type="CollisionShape2D" parent="Ground"]
 shape = SubResource("GroundShape")
 
-[node name="GroundVisual" type="Polygon2D" parent="Ground"]
-color = Color(0.55, 0.42, 0.26, 1)
-polygon = PackedVector2Array(-640, -60, 640, -60, 640, 60, -640, 60)
-
-[node name="GrassTop" type="Polygon2D" parent="Ground"]
-color = Color(0.42, 0.68, 0.36, 1)
-polygon = PackedVector2Array(-640, -60, 640, -60, 640, -44, -640, -44)
-
-[node name="David" type="Node2D" parent="."]
-position = Vector2(200, 620)
-script = ExtResource("2_david")
-
-[node name="Goliath" type="Area2D" parent="."]
-position = Vector2(1040, 620)
-script = ExtResource("3_goliath")
-
-[node name="GoliathShape" type="CollisionShape2D" parent="Goliath"]
-position = Vector2(0, -150)
-shape = SubResource("GoliathShape")
+[node name="David" type="Sprite2D" parent="."]
+position = Vector2(185, 452)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("5_david")
 
 [node name="SlingPoint" type="Marker2D" parent="."]
-position = Vector2(302, 478)
+position = Vector2(300, 420)
+
+[node name="LegA" type="RigidBody2D" parent="." groups=["structure"]]
+position = Vector2(975, 514)
+script = ExtResource("3_block")
+
+[node name="Sprite" type="Sprite2D" parent="LegA"]
+scale = Vector2(0.145, 0.145)
+texture = ExtResource("8_block")
+
+[node name="Col" type="CollisionShape2D" parent="LegA"]
+shape = SubResource("StoneBlockShape")
+
+[node name="LegB" type="RigidBody2D" parent="." groups=["structure"]]
+position = Vector2(1085, 514)
+script = ExtResource("3_block")
+
+[node name="Sprite" type="Sprite2D" parent="LegB"]
+scale = Vector2(0.145, 0.145)
+texture = ExtResource("8_block")
+
+[node name="Col" type="CollisionShape2D" parent="LegB"]
+shape = SubResource("StoneBlockShape")
+
+[node name="Plank" type="RigidBody2D" parent="." groups=["structure"]]
+position = Vector2(1030, 438)
+script = ExtResource("3_block")
+
+[node name="Sprite" type="Sprite2D" parent="Plank"]
+scale = Vector2(0.157, 0.157)
+texture = ExtResource("9_plank")
+
+[node name="Col" type="CollisionShape2D" parent="Plank"]
+shape = SubResource("PlankShape")
+
+[node name="Pot" type="RigidBody2D" parent="." groups=["structure"]]
+position = Vector2(895, 516)
+script = ExtResource("3_block")
+
+[node name="Sprite" type="Sprite2D" parent="Pot"]
+scale = Vector2(0.161, 0.161)
+texture = ExtResource("10_pot")
+
+[node name="Col" type="CollisionShape2D" parent="Pot"]
+shape = SubResource("PotShape")
+
+[node name="Crate" type="RigidBody2D" parent="." groups=["structure"]]
+position = Vector2(1180, 517)
+script = ExtResource("3_block")
+
+[node name="Sprite" type="Sprite2D" parent="Crate"]
+scale = Vector2(0.133, 0.133)
+texture = ExtResource("11_crate")
+
+[node name="Col" type="CollisionShape2D" parent="Crate"]
+shape = SubResource("CrateShape")
+
+[node name="Goliath" type="RigidBody2D" parent="." groups=["structure"]]
+position = Vector2(1030, 297)
+script = ExtResource("2_goliath")
+
+[node name="Sprite" type="Sprite2D" parent="Goliath"]
+scale = Vector2(0.281, 0.281)
+texture = ExtResource("6_goliath")
+
+[node name="Col" type="CollisionShape2D" parent="Goliath"]
+position = Vector2(0, 8)
+shape = SubResource("GoliathShape")
 
 [node name="Stone" type="RigidBody2D" parent="."]
-position = Vector2(302, 478)
+position = Vector2(300, 420)
 freeze = true
 freeze_mode = 1
 
-[node name="StoneShape" type="CollisionShape2D" parent="Stone"]
+[node name="Sprite" type="Sprite2D" parent="Stone"]
+scale = Vector2(0.157, 0.157)
+texture = ExtResource("7_stone")
+
+[node name="Col" type="CollisionShape2D" parent="Stone"]
 shape = SubResource("StoneShape")
-
-[node name="StoneVisual" type="Polygon2D" parent="Stone"]
-color = Color(0.45, 0.45, 0.48, 1)
-polygon = PackedVector2Array(18, 0, 13, 13, 0, 18, -13, 13, -18, 0, -13, -13, 0, -18, 13, -13)
-
-[node name="StoneHi" type="Polygon2D" parent="Stone"]
-color = Color(0.62, 0.62, 0.66, 1)
-polygon = PackedVector2Array(-2, -10, 8, -6, 4, 2, -6, -2)
 
 [node name="UI" type="CanvasLayer" parent="."]
 layer = 1
@@ -108,7 +165,7 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 56.0
 mouse_filter = 2
-color = Color(0.12, 0.1, 0.18, 0.55)
+color = Color(0.12, 0.1, 0.18, 0.5)
 
 [node name="BackButton" type="Button" parent="UI"]
 offset_left = 16.0
@@ -141,11 +198,13 @@ horizontal_alignment = 2
 [node name="Instruction" type="Label" parent="UI"]
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 66.0
-offset_bottom = 98.0
+offset_top = 64.0
+offset_bottom = 96.0
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.1, 0.1, 0.2, 1)
-text = "Drag the stone back, aim with the white dots, and let go to hit Goliath!"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+text = "Pull the stone back, aim with the white dots, and let go to knock down Goliath!"
 horizontal_alignment = 1
 
 [node name="VerseBarBG" type="ColorRect" parent="UI"]
@@ -155,7 +214,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -60.0
 mouse_filter = 2
-color = Color(0.12, 0.1, 0.18, 0.55)
+color = Color(0.12, 0.1, 0.18, 0.5)
 
 [node name="VerseLabel" type="Label" parent="UI"]
 anchors_preset = 12
