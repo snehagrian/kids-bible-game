@@ -1,16 +1,21 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=26 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/david_1.gd" id="1_level"]
 [ext_resource type="Script" path="res://scripts/entities/goliath.gd" id="2_goliath"]
 [ext_resource type="Script" path="res://scripts/entities/block.gd" id="3_block"]
 [ext_resource type="Texture2D" path="res://assets/sprites/backgrounds/level1_bg.png" id="4_bg"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/david_aim.png" id="5_david"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/goliath.png" id="6_goliath"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/stone.png" id="7_stone"]
-[ext_resource type="Texture2D" path="res://assets/sprites/blocks/stone_block.png" id="8_block"]
-[ext_resource type="Texture2D" path="res://assets/sprites/blocks/wood_plank.png" id="9_plank"]
-[ext_resource type="Texture2D" path="res://assets/sprites/blocks/clay_pot.png" id="10_pot"]
-[ext_resource type="Texture2D" path="res://assets/sprites/blocks/wood_crate.png" id="11_crate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/david_idle.png" id="5_didle"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/david_idle_b.png" id="6_dpull"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/david_aim.png" id="7_dthrow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/goliath.png" id="8_goliath"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/stone.png" id="9_stone"]
+[ext_resource type="Texture2D" path="res://assets/sprites/blocks/stone_block.png" id="10_block"]
+[ext_resource type="Texture2D" path="res://assets/sprites/blocks/wood_plank.png" id="11_plank"]
+[ext_resource type="Texture2D" path="res://assets/sprites/blocks/clay_pot.png" id="12_pot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/spike_fence.png" id="13_fence"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/banner.png" id="14_banner"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/stone_tower.png" id="15_tower"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/boulder.png" id="16_boulder"]
 
 [sub_resource type="RectangleShape2D" id="GroundShape"]
 size = Vector2(1400, 200)
@@ -23,9 +28,6 @@ size = Vector2(200, 60)
 
 [sub_resource type="RectangleShape2D" id="PotShape"]
 size = Vector2(74, 88)
-
-[sub_resource type="RectangleShape2D" id="CrateShape"]
-size = Vector2(98, 86)
 
 [sub_resource type="CircleShape2D" id="StoneShape"]
 radius = 17.0
@@ -70,89 +72,146 @@ position = Vector2(640, 660)
 [node name="GroundShape" type="CollisionShape2D" parent="Ground"]
 shape = SubResource("GroundShape")
 
-[node name="David" type="Sprite2D" parent="."]
-position = Vector2(185, 452)
+[node name="Banner" type="Sprite2D" parent="."]
+position = Vector2(1215, 300)
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("14_banner")
+
+[node name="StoneTower" type="Sprite2D" parent="."]
+position = Vector2(1240, 468)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("15_tower")
+
+[node name="Boulder" type="Sprite2D" parent="."]
+position = Vector2(1240, 372)
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("16_boulder")
+
+[node name="David" type="Node2D" parent="."]
+position = Vector2(185, 548)
+
+[node name="Idle" type="Sprite2D" parent="David"]
+position = Vector2(0, -106)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("5_didle")
+
+[node name="Pull" type="Sprite2D" parent="David"]
+visible = false
+position = Vector2(0, -107)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("6_dpull")
+
+[node name="Throw" type="Sprite2D" parent="David"]
+visible = false
+position = Vector2(25, -105)
 scale = Vector2(0.32, 0.32)
-texture = ExtResource("5_david")
+texture = ExtResource("7_dthrow")
 
 [node name="SlingPoint" type="Marker2D" parent="."]
-position = Vector2(300, 420)
+position = Vector2(285, 470)
 
-[node name="LegA" type="RigidBody2D" parent="." groups=["structure"]]
-position = Vector2(975, 514)
+[node name="PedBlock" type="RigidBody2D" parent="." groups=["structure"]]
+position = Vector2(760, 514)
 script = ExtResource("3_block")
 
-[node name="Sprite" type="Sprite2D" parent="LegA"]
+[node name="Sprite" type="Sprite2D" parent="PedBlock"]
 scale = Vector2(0.145, 0.145)
-texture = ExtResource("8_block")
+texture = ExtResource("10_block")
 
-[node name="Col" type="CollisionShape2D" parent="LegA"]
+[node name="Col" type="CollisionShape2D" parent="PedBlock"]
 shape = SubResource("StoneBlockShape")
-
-[node name="LegB" type="RigidBody2D" parent="." groups=["structure"]]
-position = Vector2(1085, 514)
-script = ExtResource("3_block")
-
-[node name="Sprite" type="Sprite2D" parent="LegB"]
-scale = Vector2(0.145, 0.145)
-texture = ExtResource("8_block")
-
-[node name="Col" type="CollisionShape2D" parent="LegB"]
-shape = SubResource("StoneBlockShape")
-
-[node name="Plank" type="RigidBody2D" parent="." groups=["structure"]]
-position = Vector2(1030, 438)
-script = ExtResource("3_block")
-
-[node name="Sprite" type="Sprite2D" parent="Plank"]
-scale = Vector2(0.157, 0.157)
-texture = ExtResource("9_plank")
-
-[node name="Col" type="CollisionShape2D" parent="Plank"]
-shape = SubResource("PlankShape")
 
 [node name="Pot" type="RigidBody2D" parent="." groups=["structure"]]
-position = Vector2(895, 516)
+position = Vector2(760, 426)
 script = ExtResource("3_block")
 
 [node name="Sprite" type="Sprite2D" parent="Pot"]
 scale = Vector2(0.161, 0.161)
-texture = ExtResource("10_pot")
+texture = ExtResource("12_pot")
 
 [node name="Col" type="CollisionShape2D" parent="Pot"]
 shape = SubResource("PotShape")
 
-[node name="Crate" type="RigidBody2D" parent="." groups=["structure"]]
-position = Vector2(1180, 517)
+[node name="FrontLow" type="RigidBody2D" parent="." groups=["structure"]]
+position = Vector2(905, 514)
 script = ExtResource("3_block")
 
-[node name="Sprite" type="Sprite2D" parent="Crate"]
-scale = Vector2(0.133, 0.133)
-texture = ExtResource("11_crate")
+[node name="Sprite" type="Sprite2D" parent="FrontLow"]
+scale = Vector2(0.145, 0.145)
+texture = ExtResource("10_block")
 
-[node name="Col" type="CollisionShape2D" parent="Crate"]
-shape = SubResource("CrateShape")
+[node name="Col" type="CollisionShape2D" parent="FrontLow"]
+shape = SubResource("StoneBlockShape")
+
+[node name="FrontHigh" type="RigidBody2D" parent="." groups=["structure"]]
+position = Vector2(905, 422)
+script = ExtResource("3_block")
+
+[node name="Sprite" type="Sprite2D" parent="FrontHigh"]
+scale = Vector2(0.145, 0.145)
+texture = ExtResource("10_block")
+
+[node name="Col" type="CollisionShape2D" parent="FrontHigh"]
+shape = SubResource("StoneBlockShape")
+
+[node name="PillarA" type="RigidBody2D" parent="." groups=["structure"]]
+position = Vector2(985, 514)
+script = ExtResource("3_block")
+
+[node name="Sprite" type="Sprite2D" parent="PillarA"]
+scale = Vector2(0.145, 0.145)
+texture = ExtResource("10_block")
+
+[node name="Col" type="CollisionShape2D" parent="PillarA"]
+shape = SubResource("StoneBlockShape")
+
+[node name="PillarB" type="RigidBody2D" parent="." groups=["structure"]]
+position = Vector2(1095, 514)
+script = ExtResource("3_block")
+
+[node name="Sprite" type="Sprite2D" parent="PillarB"]
+scale = Vector2(0.145, 0.145)
+texture = ExtResource("10_block")
+
+[node name="Col" type="CollisionShape2D" parent="PillarB"]
+shape = SubResource("StoneBlockShape")
+
+[node name="Plank" type="RigidBody2D" parent="." groups=["structure"]]
+position = Vector2(1040, 438)
+script = ExtResource("3_block")
+
+[node name="Sprite" type="Sprite2D" parent="Plank"]
+scale = Vector2(0.157, 0.157)
+texture = ExtResource("11_plank")
+
+[node name="Col" type="CollisionShape2D" parent="Plank"]
+shape = SubResource("PlankShape")
 
 [node name="Goliath" type="RigidBody2D" parent="." groups=["structure"]]
-position = Vector2(1030, 297)
+position = Vector2(1040, 297)
 script = ExtResource("2_goliath")
 
 [node name="Sprite" type="Sprite2D" parent="Goliath"]
 scale = Vector2(0.281, 0.281)
-texture = ExtResource("6_goliath")
+texture = ExtResource("8_goliath")
 
 [node name="Col" type="CollisionShape2D" parent="Goliath"]
 position = Vector2(0, 8)
 shape = SubResource("GoliathShape")
 
+[node name="SpikeFence" type="Sprite2D" parent="."]
+position = Vector2(1000, 505)
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("13_fence")
+
 [node name="Stone" type="RigidBody2D" parent="."]
-position = Vector2(300, 420)
+position = Vector2(285, 470)
 freeze = true
 freeze_mode = 1
 
 [node name="Sprite" type="Sprite2D" parent="Stone"]
 scale = Vector2(0.157, 0.157)
-texture = ExtResource("7_stone")
+texture = ExtResource("9_stone")
 
 [node name="Col" type="CollisionShape2D" parent="Stone"]
 shape = SubResource("StoneShape")

@@ -2,18 +2,19 @@ extends Node2D
 
 # David and Goliath - level 1 (Angry Birds style).
 #
-# David stands on the left with his sling. Goliath is perched on top of a
-# tower of blocks on the right. The player pulls the stone back to aim (a
-# dotted line previews the path), then lets go to fling it. The tower stands
-# frozen and steady until the first stone strikes it, then it can topple and
-# tumble. Goliath is beaten by enough direct hits or by being knocked off
-# his perch. The player has a limited number of stones.
+# David stands on the left with his sling; there is a single stone. The
+# player pulls the stone back to aim (a dotted line previews the path), then
+# lets go to fling it. David changes pose as he does this - resting, pulling
+# back, and throwing - using his three sprites. The stone spins as it flies.
+# Goliath is perched on a tower of blocks that stands frozen and steady until
+# the first stone strikes it, then it can topple. Goliath is beaten by direct
+# hits or by being knocked off. The player has a limited number of stones.
 
 const MAIN_MENU_SCENE := "res://scenes/main_menu.tscn"
 const STORY_INTRO_SCENE := "res://scenes/story_intro.tscn"
 
 const MAX_DRAG := 200.0
-const GRAB_RADIUS := 140.0
+const GRAB_RADIUS := 150.0
 const LAUNCH_POWER := 7.5
 const GRAVITY := 980.0
 const START_STONES := 5
@@ -21,6 +22,9 @@ const START_STONES := 5
 @onready var sling_point: Marker2D = $SlingPoint
 @onready var stone: RigidBody2D = $Stone
 @onready var goliath: Goliath = $Goliath
+@onready var david_idle: Sprite2D = $David/Idle
+@onready var david_pull: Sprite2D = $David/Pull
+@onready var david_throw: Sprite2D = $David/Throw
 @onready var verse_label: Label = $UI/VerseLabel
 @onready var stones_label: Label = $UI/StonesLabel
 @onready var back_button: Button = $UI/BackButton
@@ -67,6 +71,13 @@ func _update_hud() -> void:
 	stones_label.text = "Stones left: %d" % stones_left
 
 
+func _set_pose(pose: String) -> void:
+	# Show one of David's three poses: resting, pulling back, or throwing.
+	david_idle.visible = pose == "idle"
+	david_pull.visible = pose == "pull"
+	david_throw.visible = pose == "throw"
+
+
 func _load_stone() -> void:
 	# Put a fresh stone on the sling, ready to be pulled and thrown.
 	launched = false
@@ -79,6 +90,8 @@ func _load_stone() -> void:
 	stone.angular_velocity = 0.0
 	stone.rotation = 0.0
 	stone.global_position = sling_point.global_position
+	stone.visible = true
+	_set_pose("idle")
 	queue_redraw()
 
 
@@ -91,6 +104,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if button.pressed:
 				if stone.global_position.distance_to(button.position) <= GRAB_RADIUS:
 					dragging = true
+					_set_pose("pull")
 			elif dragging:
 				dragging = false
 				_launch()
@@ -106,14 +120,22 @@ func _unhandled_input(event: InputEvent) -> void:
 func _launch() -> void:
 	var pull := sling_point.global_position - stone.global_position
 	if pull.length() < 12.0:
+		# Too small a pull to count as a throw.
+		_set_pose("idle")
 		queue_redraw()
 		return
 	stone.freeze = false
 	stone.apply_impulse(pull * LAUNCH_POWER)
+	stone.angular_velocity = 14.0
 	launched = true
 	stones_left -= 1
 	_update_hud()
 	queue_redraw()
+	# Show the throwing pose, then settle back to resting.
+	_set_pose("throw")
+	await get_tree().create_timer(0.45).timeout
+	if not dragging and not won and not game_over:
+		_set_pose("idle")
 
 
 func _on_stone_body_entered(body: Node) -> void:
@@ -153,8 +175,7 @@ func _end_turn() -> void:
 	if won:
 		return
 	if stones_left <= 0:
-		# Give the tumbling tower a moment to settle - a last stone might
-		# still topple Goliath - before deciding the level is lost.
+		# Give the tumbling tower a moment to settle before deciding.
 		await get_tree().create_timer(1.3).timeout
 		if not won:
 			_lose()
